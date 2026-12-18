@@ -11,7 +11,7 @@ h3{font-weight:700;font-stretch:106%;font-size:var(--sredni);line-height:1.12;le
 :focus-visible{outline:3px solid currentColor;outline-offset:4px}
 .tasma{padding-inline:var(--bok);max-width:1640px;margin-inline:auto}
 .ciemna{background:var(--noc);color:var(--biel);padding-block:var(--odst)}.jasna{background:var(--hala);padding-block:var(--odst)}.jasna+.jasna{padding-top:0}
-.kontaktowa{border-top:1px solid var(--linia-n)}
+.kontaktowa{border-top:1px solid var(--linia-n)}.ciemna.otwarcie+.kontaktowa{padding-top:var(--odst)} /* kontakt zawsze ma własny oddech od linii */
 .gdzie{color:var(--cichy);font-size:.975rem}.ciemna .gdzie,.noc .gdzie{color:#c6c6cc}
 .guzik{display:inline-flex;white-space:nowrap;align-items:center;min-height:48px;padding:0 22px;border:0;border-radius:3px;background:var(--marka);color:#fff;font:650 1rem/1 Archivo,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
 .guzik:hover{background:#1d12c4}
@@ -34,7 +34,7 @@ h3{font-weight:700;font-stretch:106%;font-size:var(--sredni);line-height:1.12;le
 .zywa .noc{color:var(--biel)}.zywa .postep{display:flex;gap:8px;position:absolute;inset:auto var(--bok) 18px;opacity:0;transition:opacity .4s}.zywa .noc .postep{opacity:1}.postep li{flex:1;height:3px;background:#33333b;transition:background .4s}.postep .teraz{background:var(--biel)}
 .menu{display:none}.menu summary{list-style:none;min-height:44px;display:flex;align-items:center;font-weight:650;cursor:pointer}.menu summary::-webkit-details-marker{display:none}.menu div{position:absolute;inset:72px 0 auto;background:var(--noc);color:var(--biel);padding:10px var(--bok) 26px;display:grid}.menu div a{font-size:1.6rem;font-weight:700;text-decoration:none;padding:13px 0;border-bottom:1px solid var(--linia-n)}
 .naprawde{display:grid;gap:8px;text-decoration:none;margin-top:8px;font-size:.975rem}.naprawde img{height:auto;width:100%;max-width:560px;aspect-ratio:16/9;object-fit:cover;background:#17171b}.naprawde u{font-weight:650;text-underline-offset:.25em}.naprawde:hover u{text-decoration-thickness:2px}
-.skala{display:none}.zywa .skala{display:block;position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;--m:80px}.skala svg{position:absolute;width:calc(var(--m)*.64);height:calc(var(--m)*1.8);left:calc(var(--m)*-.49);bottom:calc(var(--m)*-.02)}.skala i{position:absolute;inset:calc(var(--m)*.17) 0 auto;height:13px;border:solid currentColor;border-width:0 1.5px;background:linear-gradient(currentColor,currentColor) 50%/100% 1.5px no-repeat}.skala p{position:absolute;top:calc(var(--m)*.17 - 5px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:0 14px;background:var(--hala);font-size:1rem;line-height:1.45}.skala em{position:absolute;font-style:normal;font-size:.95rem;white-space:nowrap;top:calc(var(--m)*.17 - 5px);right:calc(100% + 12px)}
+.skala{display:none}.zywa .skala{display:block;position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;--m:80px}.skala i{position:absolute;inset:calc(var(--m)*.17) 0 auto;height:13px;border:solid currentColor;border-width:0 1.5px;background:linear-gradient(currentColor,currentColor) 50%/100% 1.5px no-repeat}.skala p{position:absolute;top:calc(var(--m)*.17 - 5px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:0 14px;background:var(--hala);font-size:1rem;line-height:1.45}.skala em{position:absolute;font-style:normal;font-size:.95rem;white-space:nowrap;top:calc(var(--m)*.17 - 5px);right:calc(100% + 12px)}
 .otworz i{width:18px;height:18px;background:conic-gradient(#e4002b 25%,#ffb400 0 50%,#00a86b 0 75%,#3427f5 0)}
 
 .zywa .naprawde{grid-template-columns:clamp(190px,18vw,290px) minmax(0,1fr);align-items:end;gap:14px}.zywa .naprawde u{display:block}
@@ -71,7 +71,12 @@ button.link{border:0;background:none;color:inherit;font:650 1rem Archivo,sans-se
 .firma h2{margin-bottom:0}.firma h2{font-size:clamp(1.8rem,3.2vw,3rem)}.firma dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 24px;margin-top:30px}.firma dt{font-size:1.3rem;font-weight:700;font-stretch:108%;line-height:1.15;letter-spacing:-.01em;margin-bottom:4px}.firma dd{color:var(--cichy)}
 /* kontakt */
 .kontakt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px 6vw}.kontakt h2{font-size:clamp(2.4rem,4.9vw,4.7rem)}.kontakt>div>p{font-size:1.25rem;margin-block:30px 38px}.kontakt h3{font-size:1.2rem;margin-bottom:10px}.kontakt ul li{padding-block:3px}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-content:start}label{display:grid;gap:7px;font-weight:600;align-content:start}.cala,form .drobne{grid-column:1/-1}form .guzik{justify-self:start;grid-column:1/-1}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-content:start}label{display:grid;gap:7px;font-weight:600;align-content:start}
+/* „What do you need?”: wszystkie opcje widać naraz, jak filtry na stronie Work; można zaznaczyć kilka */
+.potrzeby{border:0;margin:0;padding:0;min-width:0}.potrzeby legend{font-weight:600;padding:0;margin-bottom:10px}.potrzeby legend span{font-weight:400;color:var(--cichy-n);margin-left:6px}
+.potrzeby div{display:flex;flex-wrap:wrap;gap:8px}.potrzeby label{display:block;cursor:pointer}.potrzeby input{position:absolute;opacity:0;width:1px;height:1px}
+.potrzeby label span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid #5a5a63;border-radius:3px;font-weight:600;transition:background .2s,color .2s,border-color .2s}
+.potrzeby label:hover span{border-color:#fff}.potrzeby input:checked+span{background:var(--biel);color:var(--tusz);border-color:var(--biel)}.potrzeby input:focus-visible+span{outline:2px solid #fff;outline-offset:3px}.cala,form .drobne{grid-column:1/-1}form .guzik{justify-self:start;grid-column:1/-1}
 input,select,textarea{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid #5a5a63;border-radius:3px;background:#141418;color:#fff;color-scheme:dark;font:400 1.05rem/1.4 Archivo,sans-serif;transition:border-color .2s,background .2s}input::placeholder{color:#9a9aa2}#formularz :is(input,select,textarea):hover{border-color:#8b8b95}#formularz :is(input,select,textarea):focus{outline:2px solid #fff;outline-offset:0;border-color:#fff;background:#1c1c22}#formularz [aria-invalid=true]{border-color:#ff7a66}form details summary{min-height:48px;display:flex;align-items:center;gap:10px;font-weight:650;cursor:pointer;list-style:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}form details summary::-webkit-details-marker{display:none}form details div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding-top:10px}.blad{color:#ff9c8c;font-weight:500}.blad:empty{display:none}.kontakt img{width:100%;height:auto;margin-top:34px}.trojka{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,26px)}.trojka figure{margin:0}.trojka img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.trojka figcaption{color:var(--cichy-n);margin-top:10px}.ekipa{padding-top:0}textarea{resize:vertical}.drobne{font-size:.95rem}
 /* projekt */
 .film{min-height:100svh}.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.film h1{margin:8px 0 14px}.film .lead{font-size:clamp(1.25rem,2vw,1.7rem);max-width:26em;margin-bottom:26px}.film .gdzie{color:#e2e2e6;font-size:1.1rem}.graj{gap:12px}.graj span{font-weight:500;opacity:.8}
@@ -84,7 +89,7 @@ input,select,textarea{width:100%;min-height:52px;padding:12px 14px;border:1.5px 
 .nast{padding-top:0}.nast h2{margin-bottom:24px}.siatka.jedna li{grid-column:1/-1}.siatka.jedna video{aspect-ratio:21/9}
 .fakt{color:var(--cichy-n);margin-top:8px}.fakt b{color:var(--biel);font-stretch:108%}
 /* stopka */
-footer{background:var(--noc);color:var(--biel);padding-block:48px}footer .tasma{display:flex;flex-wrap:wrap;gap:22px 44px;align-items:center}footer ul{display:flex;flex-wrap:wrap;gap:4px 22px;margin-left:auto}footer ul a{display:inline-block;padding-block:11px}footer .drobne{width:100%;color:var(--cichy-n)}
+
 @media(max-width:1100px){.kroki,.kafle{grid-template-columns:repeat(2,minmax(0,1fr))}.kroki{row-gap:44px}.kafle a{aspect-ratio:1/1.1}.katalog ul{grid-template-columns:repeat(3,minmax(0,1fr))}.katalog li:nth-child(n+2){grid-column:auto!important}.katalog li:nth-child(n+2) img{aspect-ratio:3/2!important}.loga{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:800px){.gora{gap:16px}.gora nav{display:none}.gora .guzik{margin-left:auto}.menu{display:block}.naglowek,.kontakt,.firma,.opis,.misja{grid-template-columns:minmax(0,1fr)}.siatka li:nth-child(n){grid-column:1/-1!important}.siatka li:nth-child(n) video{aspect-ratio:16/9!important;height:auto!important}.katalog ul{grid-template-columns:repeat(2,minmax(0,1fr))}.loga{grid-template-columns:repeat(3,minmax(0,1fr))}.plakat{min-height:78vh}.film{min-height:88svh}.para,.trojka{grid-template-columns:minmax(0,1fr)}.gora .guzik{min-height:40px;padding-inline:13px;font-size:.97rem}.skala em{display:none}.siatka.jedna video{aspect-ratio:16/9}.klei{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(var(--bok)*-1);padding-inline:var(--bok)}.klei a{white-space:nowrap;flex:none}.sterowanie{flex-wrap:wrap}.sterowanie input{order:-1;flex:1 0 100%}
 .zywa .wstep>p{max-width:34em}.zywa .naprawde{grid-template-columns:128px minmax(0,1fr)}.maszyna .miara{font-size:1rem}.maszyna .miara b{font-size:1.5rem}.zywa .krok{bottom:30px;right:var(--bok);width:auto!important}.wstep{gap:16px}.wstep h1{font-size:clamp(2.9rem,14.5vw,5.4rem)}.wstep>p{font-size:1.03rem}.maszyna{gap:8px}.zywa .scena{height:560svh}footer ul{margin-left:0}}
@@ -95,3 +100,39 @@ footer{background:var(--noc);color:var(--biel);padding-block:48px}footer .tasma{
 @media (min-width:900px) and (max-width:1240px){.zywa .krok h1{font-size:4.1rem}}
 /* zdjęcia w parze zawsze w swoich proporcjach */
 .para figure{margin:0}.para img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+/* strony prawne: wąska kolumna do czytania */
+.prawne{max-width:46em}.prawne h2{font-size:clamp(1.5rem,2.4vw,2rem);margin:2.2em 0 .6em}.prawne h3{font-size:1.15rem;letter-spacing:0;margin:1.6em 0 .4em}.prawne p{margin:0 0 .85em;line-height:1.6}.prawne a{text-underline-offset:.2em}
+/* pas nad stopką: znak stoi, a słowa zmieniają się tak jak tytuły instalacji w rzeźbie u góry (stary odjeżdża w górę, nowy wjeżdża od dołu) */
+.znak-pas{background:radial-gradient(55% 45% at 45% 72%,rgba(84,70,255,.2),transparent 75%),var(--noc);color:var(--biel);overflow:hidden;padding-block:clamp(56px,7vw,104px) clamp(36px,4vw,60px)}
+.znak-wielki{display:flex;align-items:center;gap:.18em;font:800 clamp(2.6rem,14.1vw,17.5rem)/.8 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.02em;text-decoration:none;color:var(--biel)}
+.znak-wielki svg{width:.78em;height:.9em;flex:none;color:#6a63ff}
+.znak-slowa{flex:1;display:grid;align-items:center;height:.9em;overflow:hidden}
+.znak-slowa b{grid-area:1/1;font-weight:800;white-space:nowrap;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(90deg,#8f88ff,#efeaff 45%,#8f88ff);animation:slowo 10s cubic-bezier(.2,.7,.2,1) infinite}
+.znak-slowa b:last-child{font-size:.5em;letter-spacing:-.015em;animation-delay:-5s}
+@keyframes slowo{0%{opacity:0;transform:translateY(.35em)}6%,44%{opacity:1;transform:none}50%,100%{opacity:0;transform:translateY(-.35em)}}
+/* stopka: etykiety jak podpisy na stronie, linki jak w menu, ostatnia linia tym samym krojem */
+footer{background:var(--noc);color:var(--biel);padding-block:clamp(24px,3vw,40px) 30px;overflow:hidden}
+.stopka-gora{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px 4vw;align-items:start}
+.stopka-gora h2{font:650 .78rem/1 Archivo,sans-serif;font-stretch:100%;letter-spacing:.16em;text-transform:uppercase;color:#8f88ff;padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid var(--linia-n)}
+.stopka-haslo{max-width:17em;font:700 clamp(1.45rem,2.1vw,2rem)/1.15 Archivo,sans-serif;font-stretch:106%;letter-spacing:-.015em;color:var(--biel);margin-bottom:28px}.stopka-haslo span{color:var(--cichy-n)}
+.stopka-gora .stopka-liczby{display:flex;flex-wrap:wrap;gap:10px 40px;margin-bottom:32px}.stopka-gora .stopka-liczby a{display:grid;gap:6px;padding:0;text-decoration:none;color:var(--cichy-n);font:400 .95rem/1.2 Archivo,sans-serif}.stopka-liczby b{font:800 2.1rem/1 Archivo,sans-serif;font-stretch:112%;color:var(--biel)}.stopka-gora .stopka-liczby a:hover,.stopka-gora .stopka-liczby a:focus-visible{color:var(--biel);text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:2px}
+.stopka-gora nav,.stopka-gora ul{display:grid;justify-items:start;gap:2px;list-style:none}
+/* najechanie jak w menu u góry: biała linia pod tekstem, kolor się nie zmienia */
+.stopka-gora :is(nav,ul) a,.stopka-dol a{display:inline-block;padding-block:5px;color:var(--biel);text-decoration:none;font:600 1.1rem/1.3 Archivo,sans-serif;transition:color .2s}
+.stopka-gora :is(nav,ul) a:hover,.stopka-gora :is(nav,ul) a:focus-visible,.stopka-dol a:hover,.stopka-dol a:focus-visible{color:var(--biel);text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:2px}
+.stopka-dol{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px;margin-top:clamp(48px,6vw,80px);font-size:.95rem;color:var(--cichy-n)}.stopka-dol nav{display:flex;flex-wrap:wrap;gap:4px 26px}.stopka-dol a{font-size:.95rem;color:var(--cichy-n)}
+/* przycisk „następna sekcja”: ten sam fioletowy guzik co „Start a project” */
+.dalej{position:fixed;right:var(--bok);bottom:clamp(40px,6vh,60px);bottom:max(clamp(40px,6vh,60px),var(--nad-dolem,0px));z-index:30;gap:10px;box-shadow:0 6px 24px rgba(10,8,60,.28);transition:opacity .3s,transform .3s,background .2s}
+.dalej svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.dalej:hover{background:#2419d6}.dalej:hover svg{animation:skok .9s ease-in-out infinite}.dalej:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.dalej.koniec svg{transform:rotate(180deg)}.dalej.koniec:hover svg{animation:skokg .9s ease-in-out infinite}@keyframes skok{50%{transform:translateY(3px)}}@keyframes skokg{0%,100%{transform:rotate(180deg)}50%{transform:rotate(180deg) translateY(3px)}}
+@media(max-width:800px){.stopka-gora{grid-template-columns:repeat(2,minmax(0,1fr))}.stopka-o{grid-column:1/-1}.dalej{display:none}}
+@media(prefers-reduced-motion:reduce){.znak-slowa b{animation:none}.znak-slowa b:last-child{display:none}.dalej:hover svg{animation:none}}
+/* kontakt na komputerze: cała sekcja (nagłówek, telefon, zdjęcie, cały formularz z przyciskami) mieści się na jednym ekranie pod menu */
+@media(min-width:801px){
+.kontaktowa,.ciemna.otwarcie+.kontaktowa{min-height:calc(100svh - 72px);display:grid;align-content:center;padding-block:clamp(24px,4.5vh,56px)}
+.kontakt{gap:32px 5vw;align-items:stretch}.kontakt h2{font-size:clamp(2.2rem,min(4.2vw,7.4vh),4.4rem)}.kontakt>div>p{font-size:1.15rem;margin-block:clamp(14px,2.4vh,26px) 0}
+.kontakt>div:first-child{display:flex;flex-direction:column}.kontakt>div:first-child img{flex:1 1 0;height:0;min-height:140px;object-fit:cover;margin-top:clamp(16px,3vh,30px)}
+#formularz{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.8vh,18px) 16px}#formularz input,#formularz textarea{min-height:44px;padding-block:9px}
+.potrzeby legend{margin-bottom:8px}.potrzeby div{gap:6px}.potrzeby label span{min-height:36px;padding:0 12px;font-size:.95rem}
+form details summary{min-height:36px}#formularz .akcje .guzik{min-height:44px}#formularz .drobne{margin-top:-6px;max-width:calc(100% - 200px)}}
+@media(min-width:801px) and (max-height:720px){.potrzeby label span{min-height:32px;font-size:.92rem}#formularz input,#formularz textarea{min-height:40px;padding-block:7px}#formularz textarea{height:76px}}
